@@ -2,7 +2,7 @@
 
 A shared go-to-market repository where builders publish **agents** and **skills** with strict manifest contracts, offline evaluation gates, blast-radius review rules, and an auto-generated catalog—so velocity never compromises revenue-system safety.
 
-> Built as the platform governance companion to [districtsignal-ai](https://github.com/FrannyBrave/districtsignal-ai), [retentionsignal-ai](https://github.com/FrannyBrave/retentionsignal-ai), and [wardline-gtm-engineering](https://github.com/FrannyBrave/wardline-gtm-engineering).
+> Built as the platform governance companion for my GTM repositories — [districtsignal-ai](https://github.com/FrannyBrave/districtsignal-ai), [retentionsignal-ai](https://github.com/FrannyBrave/retentionsignal-ai), and [wardline-gtm-engineering](https://github.com/FrannyBrave/wardline-gtm-engineering) — applying the evaluation and safety-boundary patterns established in [eduassist.ai](https://github.com/FrannyBrave/eduassist.ai) (versioned rubrics and mandatory-fail gates) and [procure.ai](https://github.com/FrannyBrave/procure.ai) (strict read-only/safety guardrails).
 
 ## What It Solves
 Most teams struggle when GTM AI shifts from one engineer's prototype to many builders shipping prompts and workflows:
@@ -43,6 +43,7 @@ python3 -m unittest discover -s tests -v
 ```
 
 ### Browse the Catalog
+- **Live catalog (GitHub Pages):** `https://frannybrave.github.io/gtm-agent-registry/` *(enable Settings → Pages → Deploy from `main` / `/docs`)*
 - **Zero-install viewer:** open `docs/catalog.html` in any browser.
 - **Markdown directory:** read [`catalog/CATALOG.md`](catalog/CATALOG.md).
 - **Streamlit dashboard (optional):**
