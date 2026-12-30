@@ -21,11 +21,11 @@ jobs:
       - name: Run unit & fixture regression tests
         run: python3 -m unittest discover -s tests -v
 
-      - name: Verify JSON Schema syntax (when jsonschema is installed)
+      - name: Lint, pytest, and validate JSON Schemas
         run: |
           python3 -m pip install -r requirements-dev.txt
           ruff check registry tests ui
-          pytest
+          python3 -m pytest
           python3 - <<'PY'
           import json
           from pathlib import Path

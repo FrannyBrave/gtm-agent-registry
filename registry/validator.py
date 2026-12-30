@@ -239,7 +239,10 @@ def validate_asset(
     elif enforce_folder_match:
         expected_parent = "agents" if kind == "agent" else "skills"
         if asset.root.parent.name != expected_parent:
-            err("WRONG_PARENT_DIR", f"kind '{kind}' must live under '{expected_parent}/', not '{asset.root.parent.name}/'")
+            err(
+                "WRONG_PARENT_DIR",
+                f"kind '{kind}' must live under '{expected_parent}/', not '{asset.root.parent.name}/'",
+            )
 
     name = data.get("name")
     if not isinstance(name, str) or not (3 <= len(name) <= 80):

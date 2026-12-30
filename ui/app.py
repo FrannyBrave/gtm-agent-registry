@@ -73,7 +73,8 @@ for entry in filtered:
         st.write(entry["summary"])
         col_a, col_b = st.columns(2)
         with col_a:
-            st.markdown(f"**Owner:** {entry['owner']['team']} ({entry['owner']['handle']}, `{entry['owner']['slack_channel']}`)")
+            owner = entry["owner"]
+            st.markdown(f"**Owner:** {owner['team']} ({owner['handle']}, `{owner['slack_channel']}`)")
             st.markdown(f"**Stage:** `{entry['stage']}`")
             st.markdown(f"**Write Permissions:** `{entry['write_permissions']}`")
             st.markdown(f"**Data Classification:** `{entry['data_classification']}`")
