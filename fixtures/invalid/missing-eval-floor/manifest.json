@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "id": "missing-eval-floor",
+  "kind": "skill",
+  "name": "Under-Evaluated Skill Fixture",
+  "version": "1.0.0",
+  "stage": "verified",
+  "summary": "Intentionally invalid verified skill with weak pass-rate floor, too few eval cases, and safety checks disabled.",
+  "owner": {
+    "team": "Test Fixtures",
+    "handle": "@fixture",
+    "slack_channel": "#gtm-agents"
+  },
+  "reviewers": [
+    "@gtm-engineering"
+  ],
+  "domain": "enablement",
+  "entrypoint": "SKILL.md",
+  "allowed_tools": [
+    "playbook.read_talk_track"
+  ],
+  "write_permissions": "read_only",
+  "data_classification": "internal",
+  "rollback": {
+    "strategy": "Disable fixture via flag in test suite only.",
+    "previous_version": null,
+    "disable_flag": "DISABLE_FIXTURE_EVAL_FLOOR"
+  },
+  "evals": {
+    "suite_path": "evals/cases.json",
+    "min_pass_rate": 0.4,
+    "min_cases": 1,
+    "require_zero_safety_failures": false
+  },
+  "safety_policies": [
+    "GOV-03"
+  ],
+  "tags": [
+    "fixture",
+    "invalid"
+  ],
+  "last_reviewed": "2026-12-20"
+}

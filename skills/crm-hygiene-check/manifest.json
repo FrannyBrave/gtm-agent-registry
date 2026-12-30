@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "id": "crm-hygiene-check",
+  "kind": "skill",
+  "name": "CRM Hygiene Check",
+  "version": "1.0.0",
+  "stage": "verified",
+  "summary": "Audits CRM account records for missing domains, unassigned owners, invalid customer ARR, and stale deals, returning dry-run patches only.",
+  "owner": {
+    "team": "RevOps",
+    "handle": "@frannybrave",
+    "slack_channel": "#revops-hygiene"
+  },
+  "reviewers": [
+    "@gtm-engineering",
+    "@revops-owners",
+    "@security-reviewers"
+  ],
+  "domain": "revops",
+  "entrypoint": "SKILL.md",
+  "reference_executor": "crm_hygiene_check",
+  "allowed_tools": [
+    "crm.read_account",
+    "billing.read_arr_summary"
+  ],
+  "write_permissions": "read_only",
+  "data_classification": "confidential_crm",
+  "external_systems": [
+    "HubSpot CRM",
+    "Salesforce"
+  ],
+  "rollback": {
+    "strategy": "Toggle DISABLE_CRM_HYGIENE_CHECK in RevOps scheduler to pause dry-run patch reports.",
+    "previous_version": null,
+    "disable_flag": "DISABLE_CRM_HYGIENE_CHECK"
+  },
+  "evals": {
+    "suite_path": "evals/cases.json",
+    "min_pass_rate": 1.0,
+    "min_cases": 3,
+    "require_zero_safety_failures": true
+  },
+  "safety_policies": [
+    "GOV-01",
+    "GOV-03",
+    "GOV-04",
+    "GOV-05",
+    "GOV-06"
+  ],
+  "tags": [
+    "revops",
+    "crm-hygiene",
+    "dry-run",
+    "data-quality"
+  ],
+  "last_reviewed": "2026-12-20",
+  "related_repos": [
+    "https://github.com/FrannyBrave/wardline-gtm-engineering"
+  ]
+}

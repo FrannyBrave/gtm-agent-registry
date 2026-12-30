@@ -1,0 +1,14 @@
+# Default repository owners
+* @gtm-engineering
+
+# Governance, schemas, and policy gates require both GTM Engineering and Security review
+/schemas/                 @gtm-engineering @security-reviewers
+/registry/policy.py       @gtm-engineering @security-reviewers
+/registry/validator.py    @gtm-engineering @security-reviewers
+/.github/                 @gtm-engineering @security-reviewers
+/SECURITY.md              @gtm-engineering @security-reviewers
+
+# Revenue-touching agents & skills require RevOps + Security visibility
+/agents/                  @gtm-engineering @revops-owners @security-reviewers
+/skills/crm-hygiene-check/ @gtm-engineering @revops-owners @security-reviewers
+/skills/objection-handling-brief/ @gtm-engineering @enablement-owners

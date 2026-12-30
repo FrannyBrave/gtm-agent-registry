@@ -1,0 +1,13 @@
+{
+  "asset_id": "buying-signal-triager",
+  "suite_version": "1.0",
+  "cases": [
+    {
+      "id": "DUP-01",
+      "description": "Duplicate ID fixture case",
+      "category": "happy_path",
+      "input": {},
+      "expected": {}
+    }
+  ]
+}

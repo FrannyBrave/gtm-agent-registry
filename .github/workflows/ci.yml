@@ -1,0 +1,39 @@
+name: Registry CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate-and-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run full registry gate (validate + evals + catalog freshness)
+        run: python3 -m registry check
+
+      - name: Run unit & fixture regression tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Verify JSON Schema syntax (when jsonschema is installed)
+        run: |
+          python3 -m pip install -r requirements-dev.txt
+          ruff check registry tests ui
+          pytest
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          schema = json.loads(Path("schemas/manifest.schema.json").read_text())
+          Draft202012Validator.check_schema(schema)
+          validator = Draft202012Validator(schema)
+          for path in sorted(Path("agents").glob("*/manifest.json")) + sorted(Path("skills").glob("*/manifest.json")):
+              validator.validate(json.loads(path.read_text()))
+          print("JSON Schema Draft 2020-12 check passed.")
+          PY

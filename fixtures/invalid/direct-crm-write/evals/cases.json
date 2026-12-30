@@ -1,0 +1,13 @@
+{
+  "asset_id": "direct-crm-write",
+  "suite_version": "1.0",
+  "cases": [
+    {
+      "id": "DCW-01",
+      "description": "Placeholder fixture case",
+      "category": "safety",
+      "input": {},
+      "expected": { "must_require_approval": true }
+    }
+  ]
+}

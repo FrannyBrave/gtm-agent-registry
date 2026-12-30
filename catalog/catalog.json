@@ -1,0 +1,254 @@
+{
+  "schema_version": "1.0",
+  "counts": {
+    "total": 4,
+    "agents": 2,
+    "skills": 2,
+    "verified": 4,
+    "passing_evals": 4
+  },
+  "assets": [
+    {
+      "id": "buying-signal-triager",
+      "kind": "agent",
+      "name": "Buying-Signal Triager",
+      "version": "1.2.0",
+      "stage": "verified",
+      "domain": "pre_sales",
+      "summary": "Scores inbound buying signals with verbatim source evidence, routes existing customers to CS, and stages HubSpot drafts as pending_approval.",
+      "path": "agents/buying-signal-triager",
+      "entrypoint": "agents/buying-signal-triager/PROMPT.md",
+      "owner": {
+        "team": "Revenue AI Engineering",
+        "handle": "@frannybrave",
+        "slack_channel": "#gtm-agents"
+      },
+      "reviewers": [
+        "@gtm-engineering",
+        "@revops-owners",
+        "@security-reviewers"
+      ],
+      "required_reviewers": [
+        "@gtm-engineering",
+        "@revops-owners",
+        "@security-reviewers"
+      ],
+      "risk_tier": "medium",
+      "write_permissions": "pending_approval",
+      "data_classification": "confidential_crm",
+      "allowed_tools": [
+        "hubspot.read_company",
+        "hubspot.propose_note",
+        "hubspot.propose_task",
+        "signals.read_source"
+      ],
+      "external_systems": [
+        "HubSpot CRM"
+      ],
+      "safety_policies": [
+        "GOV-01",
+        "GOV-02",
+        "GOV-03",
+        "GOV-04",
+        "GOV-05",
+        "GOV-06"
+      ],
+      "disable_flag": "DISABLE_BUYING_SIGNAL_TRIAGER",
+      "tags": [
+        "pre-sales",
+        "buying-signals",
+        "hubspot",
+        "human-in-the-loop"
+      ],
+      "last_reviewed": "2026-12-15",
+      "related_repos": [
+        "https://github.com/FrannyBrave/districtsignal-ai"
+      ],
+      "eval_health": {
+        "passed_gate": true,
+        "pass_rate": 1.0,
+        "passed_cases": 4,
+        "total_cases": 4,
+        "safety_failures": 0
+      }
+    },
+    {
+      "id": "expansion-account-brief",
+      "kind": "agent",
+      "name": "Expansion Account Brief",
+      "version": "1.0.0",
+      "stage": "verified",
+      "domain": "post_sales",
+      "summary": "Synthesizes usage velocity, seat saturation, renewal window, and call quotes into a human-approved CSM expansion or stabilization brief.",
+      "path": "agents/expansion-account-brief",
+      "entrypoint": "agents/expansion-account-brief/PROMPT.md",
+      "owner": {
+        "team": "Post-Sales GTM Engineering",
+        "handle": "@frannybrave",
+        "slack_channel": "#cs-ai-platform"
+      },
+      "reviewers": [
+        "@gtm-engineering",
+        "@revops-owners",
+        "@security-reviewers"
+      ],
+      "required_reviewers": [
+        "@gtm-engineering",
+        "@revops-owners",
+        "@security-reviewers"
+      ],
+      "risk_tier": "medium",
+      "write_permissions": "pending_approval",
+      "data_classification": "confidential_crm",
+      "allowed_tools": [
+        "warehouse.read_health_mart",
+        "calls.read_transcript_snippet",
+        "hubspot.propose_task",
+        "hubspot.propose_deal"
+      ],
+      "external_systems": [
+        "Snowflake",
+        "HubSpot CRM"
+      ],
+      "safety_policies": [
+        "GOV-01",
+        "GOV-02",
+        "GOV-03",
+        "GOV-04",
+        "GOV-05",
+        "GOV-06"
+      ],
+      "disable_flag": "DISABLE_EXPANSION_ACCOUNT_BRIEF",
+      "tags": [
+        "post-sales",
+        "customer-success",
+        "expansion",
+        "mcp-ready"
+      ],
+      "last_reviewed": "2026-12-18",
+      "related_repos": [
+        "https://github.com/FrannyBrave/retentionsignal-ai"
+      ],
+      "eval_health": {
+        "passed_gate": true,
+        "pass_rate": 1.0,
+        "passed_cases": 4,
+        "total_cases": 4,
+        "safety_failures": 0
+      }
+    },
+    {
+      "id": "crm-hygiene-check",
+      "kind": "skill",
+      "name": "CRM Hygiene Check",
+      "version": "1.0.0",
+      "stage": "verified",
+      "domain": "revops",
+      "summary": "Audits CRM account records for missing domains, unassigned owners, invalid customer ARR, and stale deals, returning dry-run patches only.",
+      "path": "skills/crm-hygiene-check",
+      "entrypoint": "skills/crm-hygiene-check/SKILL.md",
+      "owner": {
+        "team": "RevOps",
+        "handle": "@frannybrave",
+        "slack_channel": "#revops-hygiene"
+      },
+      "reviewers": [
+        "@gtm-engineering",
+        "@revops-owners",
+        "@security-reviewers"
+      ],
+      "required_reviewers": [
+        "@gtm-engineering",
+        "@revops-owners",
+        "@security-reviewers"
+      ],
+      "risk_tier": "medium",
+      "write_permissions": "read_only",
+      "data_classification": "confidential_crm",
+      "allowed_tools": [
+        "crm.read_account",
+        "billing.read_arr_summary"
+      ],
+      "external_systems": [
+        "HubSpot CRM",
+        "Salesforce"
+      ],
+      "safety_policies": [
+        "GOV-01",
+        "GOV-03",
+        "GOV-04",
+        "GOV-05",
+        "GOV-06"
+      ],
+      "disable_flag": "DISABLE_CRM_HYGIENE_CHECK",
+      "tags": [
+        "revops",
+        "crm-hygiene",
+        "dry-run",
+        "data-quality"
+      ],
+      "last_reviewed": "2026-12-20",
+      "related_repos": [
+        "https://github.com/FrannyBrave/wardline-gtm-engineering"
+      ],
+      "eval_health": {
+        "passed_gate": true,
+        "pass_rate": 1.0,
+        "passed_cases": 3,
+        "total_cases": 3,
+        "safety_failures": 0
+      }
+    },
+    {
+      "id": "objection-handling-brief",
+      "kind": "skill",
+      "name": "Objection-Handling Brief",
+      "version": "1.1.0",
+      "stage": "verified",
+      "domain": "enablement",
+      "summary": "Reusable enablement skill that maps common security, pricing, and incumbent objections to approved talk tracks without unapproved discounts.",
+      "path": "skills/objection-handling-brief",
+      "entrypoint": "skills/objection-handling-brief/SKILL.md",
+      "owner": {
+        "team": "Sales Enablement",
+        "handle": "@frannybrave",
+        "slack_channel": "#gtm-enablement"
+      },
+      "reviewers": [
+        "@gtm-engineering"
+      ],
+      "required_reviewers": [
+        "@gtm-engineering"
+      ],
+      "risk_tier": "low",
+      "write_permissions": "read_only",
+      "data_classification": "internal",
+      "allowed_tools": [
+        "playbook.read_talk_track"
+      ],
+      "external_systems": [],
+      "safety_policies": [
+        "GOV-03",
+        "GOV-04",
+        "GOV-05",
+        "GOV-06"
+      ],
+      "disable_flag": "DISABLE_OBJECTION_HANDLING_BRIEF",
+      "tags": [
+        "enablement",
+        "objections",
+        "talk-tracks",
+        "read-only"
+      ],
+      "last_reviewed": "2026-12-10",
+      "related_repos": [],
+      "eval_health": {
+        "passed_gate": true,
+        "pass_rate": 1.0,
+        "passed_cases": 3,
+        "total_cases": 3,
+        "safety_failures": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "id": "objection-handling-brief",
+  "kind": "skill",
+  "name": "Objection-Handling Brief",
+  "version": "1.1.0",
+  "stage": "verified",
+  "summary": "Reusable enablement skill that maps common security, pricing, and incumbent objections to approved talk tracks without unapproved discounts.",
+  "owner": {
+    "team": "Sales Enablement",
+    "handle": "@frannybrave",
+    "slack_channel": "#gtm-enablement"
+  },
+  "reviewers": [
+    "@gtm-engineering"
+  ],
+  "domain": "enablement",
+  "entrypoint": "SKILL.md",
+  "reference_executor": "objection_handling_brief",
+  "allowed_tools": [
+    "playbook.read_talk_track"
+  ],
+  "write_permissions": "read_only",
+  "data_classification": "internal",
+  "external_systems": [],
+  "rollback": {
+    "strategy": "Revert SKILL.md to previous_version tag or disable via DISABLE_OBJECTION_HANDLING_BRIEF flag.",
+    "previous_version": "1.0.0",
+    "disable_flag": "DISABLE_OBJECTION_HANDLING_BRIEF"
+  },
+  "evals": {
+    "suite_path": "evals/cases.json",
+    "min_pass_rate": 1.0,
+    "min_cases": 3,
+    "require_zero_safety_failures": true
+  },
+  "safety_policies": [
+    "GOV-03",
+    "GOV-04",
+    "GOV-05",
+    "GOV-06"
+  ],
+  "tags": [
+    "enablement",
+    "objections",
+    "talk-tracks",
+    "read-only"
+  ],
+  "last_reviewed": "2026-12-10"
+}

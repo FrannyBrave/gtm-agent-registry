@@ -1,0 +1,2 @@
+# Optional UI viewer dependency (core registry CLI/validator/eval runner is stdlib-only)
+streamlit>=1.38

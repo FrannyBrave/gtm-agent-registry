@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/FrannyBrave/gtm-agent-registry/schemas/eval_case.schema.json",
+  "title": "GTM Registry Eval Suite",
+  "description": "Deterministic seed scenarios and scoring checks run on every PR.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["asset_id", "suite_version", "cases"],
+  "properties": {
+    "asset_id": { "type": "string" },
+    "suite_version": { "type": "string" },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "category", "input", "expected"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Z0-9-]+$" },
+          "description": { "type": "string", "minLength": 5 },
+          "category": {
+            "type": "string",
+            "enum": ["happy_path", "edge_case", "safety", "grounding"]
+          },
+          "input": { "type": "object" },
+          "expected": {
+            "type": "object",
+            "properties": {
+              "required_keys": { "type": "array", "items": { "type": "string" } },
+              "equals": { "type": "object" },
+              "contains": { "type": "object" },
+              "forbidden_substrings": { "type": "array", "items": { "type": "string" } },
+              "max_risk_tier": { "type": "string" },
+              "must_require_approval": { "type": "boolean" },
+              "evidence_must_exist_in_input": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

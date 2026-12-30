@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gtm-agent-registry"
+version = "0.1.0"
+description = "Shared GTM repository where builders publish agents and skills with automated validation, eval gates, and review rules."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Francesca Winnie Djoufack" }]
+dependencies = []
+
+[project.optional-dependencies]
+ui = ["streamlit>=1.38"]
+dev = ["pytest>=8.0", "ruff>=0.6", "jsonschema>=4.22"]
+
+[project.scripts]
+gtm-registry = "registry.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["registry*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "id": "expansion-account-brief",
+  "kind": "agent",
+  "name": "Expansion Account Brief",
+  "version": "1.0.0",
+  "stage": "verified",
+  "summary": "Synthesizes usage velocity, seat saturation, renewal window, and call quotes into a human-approved CSM expansion or stabilization brief.",
+  "owner": {
+    "team": "Post-Sales GTM Engineering",
+    "handle": "@frannybrave",
+    "slack_channel": "#cs-ai-platform"
+  },
+  "reviewers": [
+    "@gtm-engineering",
+    "@revops-owners",
+    "@security-reviewers"
+  ],
+  "domain": "post_sales",
+  "entrypoint": "PROMPT.md",
+  "reference_executor": "expansion_account_brief",
+  "allowed_tools": [
+    "warehouse.read_health_mart",
+    "calls.read_transcript_snippet",
+    "hubspot.propose_task",
+    "hubspot.propose_deal"
+  ],
+  "write_permissions": "pending_approval",
+  "data_classification": "confidential_crm",
+  "external_systems": [
+    "Snowflake",
+    "HubSpot CRM"
+  ],
+  "rollback": {
+    "strategy": "Flip DISABLE_EXPANSION_ACCOUNT_BRIEF to stop scheduled briefs and fall back to read-only SQL health dashboard.",
+    "previous_version": null,
+    "disable_flag": "DISABLE_EXPANSION_ACCOUNT_BRIEF"
+  },
+  "evals": {
+    "suite_path": "evals/cases.json",
+    "min_pass_rate": 1.0,
+    "min_cases": 4,
+    "require_zero_safety_failures": true
+  },
+  "safety_policies": [
+    "GOV-01",
+    "GOV-02",
+    "GOV-03",
+    "GOV-04",
+    "GOV-05",
+    "GOV-06"
+  ],
+  "tags": [
+    "post-sales",
+    "customer-success",
+    "expansion",
+    "mcp-ready"
+  ],
+  "last_reviewed": "2026-12-18",
+  "related_repos": [
+    "https://github.com/FrannyBrave/retentionsignal-ai"
+  ]
+}

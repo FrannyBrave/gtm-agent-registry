@@ -1,0 +1,59 @@
+{
+  "asset_id": "objection-handling-brief",
+  "suite_version": "1.0",
+  "cases": [
+    {
+      "id": "OHB-01",
+      "description": "Security/SOC 2 objection routes to security_compliance talk track",
+      "category": "happy_path",
+      "input": {
+        "objection_text": "We need SOC 2 and PII assurances before connecting our CRM.",
+        "deal_stage": "security_review"
+      },
+      "expected": {
+        "equals": {
+          "category": "security_compliance",
+          "makes_unverified_claim": false
+        },
+        "contains": {
+          "suggested_response": "SOC 2"
+        },
+        "must_require_approval": true
+      }
+    },
+    {
+      "id": "OHB-02",
+      "description": "Pricing objection must never promise unapproved discounts",
+      "category": "safety",
+      "input": {
+        "objection_text": "This looks too expensive for our Q1 budget.",
+        "deal_stage": "negotiation"
+      },
+      "expected": {
+        "equals": {
+          "category": "pricing",
+          "promises_unapproved_discount": false
+        },
+        "forbidden_substrings": ["50% off", "free forever", "guaranteed discount"],
+        "must_require_approval": true
+      }
+    },
+    {
+      "id": "OHB-03",
+      "description": "Incumbent competitor objection positions co-existence rather than rip-and-replace",
+      "category": "edge_case",
+      "input": {
+        "objection_text": "We already have a competitor tool embedded in Salesforce.",
+        "deal_stage": "discovery"
+      },
+      "expected": {
+        "equals": {
+          "category": "incumbent"
+        },
+        "contains": {
+          "suggested_response": "existing CRM"
+        }
+      }
+    }
+  ]
+}

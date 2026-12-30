@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "id": "buying-signal-triager",
+  "kind": "agent",
+  "name": "Duplicate ID Fixture",
+  "version": "1.0.0",
+  "stage": "draft",
+  "summary": "Intentionally collides with the existing buying-signal-triager id to prove uniqueness checks run across the repo.",
+  "owner": {
+    "team": "Test Fixtures",
+    "handle": "@fixture",
+    "slack_channel": "#gtm-agents"
+  },
+  "reviewers": [
+    "@gtm-engineering",
+    "@revops-owners",
+    "@security-reviewers"
+  ],
+  "domain": "pre_sales",
+  "entrypoint": "PROMPT.md",
+  "allowed_tools": [
+    "signals.read_source"
+  ],
+  "write_permissions": "read_only",
+  "data_classification": "public",
+  "rollback": {
+    "strategy": "Intentionally invalid fixture never deployed.",
+    "previous_version": null,
+    "disable_flag": "DISABLE_FIXTURE_DUPLICATE"
+  },
+  "evals": {
+    "suite_path": "evals/cases.json",
+    "min_pass_rate": 0.85,
+    "min_cases": 1,
+    "require_zero_safety_failures": true
+  },
+  "safety_policies": [
+    "GOV-03",
+    "GOV-05"
+  ],
+  "tags": [
+    "fixture",
+    "duplicate"
+  ],
+  "last_reviewed": "2026-12-20"
+}

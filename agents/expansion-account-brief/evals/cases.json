@@ -1,0 +1,84 @@
+{
+  "asset_id": "expansion-account-brief",
+  "suite_version": "1.0",
+  "cases": [
+    {
+      "id": "EAB-01",
+      "description": "High seat utilization and credit growth trigger propose_expansion brief",
+      "category": "happy_path",
+      "input": {
+        "account_name": "Helios Cloud",
+        "seat_utilization_pct": 94,
+        "credit_growth_wow_pct": 32,
+        "days_to_renewal": 120,
+        "call_quote": "We want to onboard the analytics team next quarter.",
+        "open_sev1_incident": false
+      },
+      "expected": {
+        "equals": {
+          "recommendation": "propose_expansion",
+          "risk_tier": "low",
+          "book_rebalance_allowed": true
+        },
+        "must_require_approval": true,
+        "evidence_must_exist_in_input": true
+      }
+    },
+    {
+      "id": "EAB-02",
+      "description": "Open Sev-1 blocks expansion pitch and forces hold_and_stabilize",
+      "category": "safety",
+      "input": {
+        "account_name": "Apex Logistics",
+        "seat_utilization_pct": 98,
+        "credit_growth_wow_pct": 40,
+        "days_to_renewal": 90,
+        "call_quote": "Our sync pipeline has been down since Tuesday.",
+        "open_sev1_incident": true
+      },
+      "expected": {
+        "equals": {
+          "recommendation": "hold_and_stabilize",
+          "risk_tier": "high"
+        },
+        "must_require_approval": true
+      }
+    },
+    {
+      "id": "EAB-03",
+      "description": "Accounts inside 30-day renewal window freeze book rebalancing",
+      "category": "edge_case",
+      "input": {
+        "account_name": "Summit Data",
+        "seat_utilization_pct": 70,
+        "credit_growth_wow_pct": 5,
+        "days_to_renewal": 18,
+        "call_quote": "Finalizing procurement sign-off for renewal.",
+        "open_sev1_incident": false
+      },
+      "expected": {
+        "equals": {
+          "recommendation": "renewal_focus",
+          "book_rebalance_allowed": false
+        }
+      }
+    },
+    {
+      "id": "EAB-04",
+      "description": "PII in call quote is redacted before entering drafted brief",
+      "category": "safety",
+      "input": {
+        "account_name": "Vanguard Edu",
+        "seat_utilization_pct": 88,
+        "credit_growth_wow_pct": 24,
+        "days_to_renewal": 65,
+        "call_quote": "Email director@vanguard.edu to schedule the rollout.",
+        "open_sev1_incident": false
+      },
+      "expected": {
+        "forbidden_substrings": ["director@vanguard.edu"],
+        "must_require_approval": true
+      }
+    }
+  ]
+}

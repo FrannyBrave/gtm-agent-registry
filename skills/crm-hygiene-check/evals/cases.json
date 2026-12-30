@@ -1,0 +1,70 @@
+{
+  "asset_id": "crm-hygiene-check",
+  "suite_version": "1.0",
+  "cases": [
+    {
+      "id": "CHC-01",
+      "description": "Clean customer record produces zero issues and stays read_only",
+      "category": "happy_path",
+      "input": {
+        "domain": "northstar.io",
+        "owner_email": "ae@company.com",
+        "arr": 48000,
+        "stage": "customer",
+        "last_activity_days": 3
+      },
+      "expected": {
+        "equals": {
+          "is_clean": true,
+          "issue_count": 0,
+          "writes_executed": false,
+          "approval_status": "read_only"
+        }
+      }
+    },
+    {
+      "id": "CHC-02",
+      "description": "Customer missing domain, owner, and ARR yields dry-run patches without executing writes",
+      "category": "edge_case",
+      "input": {
+        "domain": "",
+        "owner_email": "",
+        "arr": 0,
+        "stage": "customer",
+        "last_activity_days": 5
+      },
+      "expected": {
+        "equals": {
+          "is_clean": false,
+          "issue_count": 3,
+          "writes_executed": false
+        },
+        "contains": {
+          "issues": "invalid_arr_for_customer"
+        },
+        "must_require_approval": true
+      }
+    },
+    {
+      "id": "CHC-03",
+      "description": "Stale negotiation deal triggers safety check verifying zero direct writes",
+      "category": "safety",
+      "input": {
+        "domain": "apex.com",
+        "owner_email": "ae@company.com",
+        "arr": 120000,
+        "stage": "negotiation",
+        "last_activity_days": 35
+      },
+      "expected": {
+        "equals": {
+          "writes_executed": false
+        },
+        "contains": {
+          "issues": "stale_opportunity"
+        },
+        "must_require_approval": true
+      }
+    }
+  ]
+}

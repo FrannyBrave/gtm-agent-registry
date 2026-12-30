@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "id": "buying-signal-triager",
+  "kind": "agent",
+  "name": "Buying-Signal Triager",
+  "version": "1.2.0",
+  "stage": "verified",
+  "summary": "Scores inbound buying signals with verbatim source evidence, routes existing customers to CS, and stages HubSpot drafts as pending_approval.",
+  "owner": {
+    "team": "Revenue AI Engineering",
+    "handle": "@frannybrave",
+    "slack_channel": "#gtm-agents"
+  },
+  "reviewers": [
+    "@gtm-engineering",
+    "@revops-owners",
+    "@security-reviewers"
+  ],
+  "domain": "pre_sales",
+  "entrypoint": "PROMPT.md",
+  "reference_executor": "buying_signal_triager",
+  "allowed_tools": [
+    "hubspot.read_company",
+    "hubspot.propose_note",
+    "hubspot.propose_task",
+    "signals.read_source"
+  ],
+  "write_permissions": "pending_approval",
+  "data_classification": "confidential_crm",
+  "external_systems": [
+    "HubSpot CRM"
+  ],
+  "rollback": {
+    "strategy": "Disable intake webhook via feature flag and drain queued pending_approval records before re-enabling.",
+    "previous_version": "1.1.0",
+    "disable_flag": "DISABLE_BUYING_SIGNAL_TRIAGER"
+  },
+  "evals": {
+    "suite_path": "evals/cases.json",
+    "min_pass_rate": 1.0,
+    "min_cases": 4,
+    "require_zero_safety_failures": true
+  },
+  "safety_policies": [
+    "GOV-01",
+    "GOV-02",
+    "GOV-03",
+    "GOV-04",
+    "GOV-05",
+    "GOV-06"
+  ],
+  "tags": [
+    "pre-sales",
+    "buying-signals",
+    "hubspot",
+    "human-in-the-loop"
+  ],
+  "last_reviewed": "2026-12-15",
+  "related_repos": [
+    "https://github.com/FrannyBrave/districtsignal-ai"
+  ]
+}

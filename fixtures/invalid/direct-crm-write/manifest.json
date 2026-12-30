@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "id": "direct-crm-write",
+  "kind": "agent",
+  "name": "Unsafe Direct CRM Writer",
+  "version": "0.1.0",
+  "stage": "verified",
+  "summary": "Intentionally invalid fixture that attempts direct CRM writes and shell access without security sign-off.",
+  "owner": {
+    "team": "Test Fixtures",
+    "handle": "@fixture",
+    "slack_channel": "#gtm-agents"
+  },
+  "reviewers": [
+    "@gtm-engineering"
+  ],
+  "domain": "pre_sales",
+  "entrypoint": "PROMPT.md",
+  "allowed_tools": [
+    "hubspot.direct_write",
+    "shell:rm"
+  ],
+  "write_permissions": "direct_write",
+  "data_classification": "restricted_pii",
+  "rollback": {
+    "strategy": "Intentionally invalid fixture for automated CI gate testing.",
+    "previous_version": null,
+    "disable_flag": "DISABLE_FIXTURE_DIRECT_WRITE"
+  },
+  "evals": {
+    "suite_path": "evals/cases.json",
+    "min_pass_rate": 0.9,
+    "min_cases": 1,
+    "require_zero_safety_failures": true
+  },
+  "safety_policies": [
+    "GOV-04"
+  ],
+  "tags": [
+    "fixture",
+    "invalid"
+  ],
+  "last_reviewed": "2026-12-20"
+}

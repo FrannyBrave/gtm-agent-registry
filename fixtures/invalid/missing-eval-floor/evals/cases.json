@@ -1,0 +1,13 @@
+{
+  "asset_id": "missing-eval-floor",
+  "suite_version": "1.0",
+  "cases": [
+    {
+      "id": "MEF-01",
+      "description": "Single weak case",
+      "category": "happy_path",
+      "input": {},
+      "expected": {}
+    }
+  ]
+}
